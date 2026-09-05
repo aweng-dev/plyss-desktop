@@ -1,6 +1,6 @@
 // Display helpers shared by the records table, detail drawer, and ID card.
 
-import type { AnyRecord, IndividualRecord, FamilyRecord } from './adminApi';
+import type { AnyRecord, IndividualRecord, HouseholdRecord } from './adminApi';
 
 export const titleCase = (s: string | null | undefined): string =>
   (s ?? '')
@@ -8,7 +8,7 @@ export const titleCase = (s: string | null | undefined): string =>
     .replace(/\b\w/g, (c) => c.toUpperCase())
     .trim();
 
-/** Full name for an individual; household head for a family. */
+/** Full name for an individual; household head for a household. */
 export function displayName(r: AnyRecord): string {
   if (r.type === 'individual') {
     return [r.first_name, r.middle_name, r.last_name].filter(Boolean).map((p) => titleCase(p!)).join(' ');
@@ -84,7 +84,7 @@ const v = (x: string | null | undefined): string => {
 /** Label/value pairs for the detail view, grouped. */
 export function recordSections(r: AnyRecord): { heading: string; fields: Field[] }[] {
   if (r.type === 'individual') return individualSections(r);
-  return familySections(r);
+  return householdSections(r);
 }
 
 function individualSections(r: IndividualRecord): { heading: string; fields: Field[] }[] {
@@ -130,7 +130,7 @@ function individualSections(r: IndividualRecord): { heading: string; fields: Fie
   ];
 }
 
-function familySections(r: FamilyRecord): { heading: string; fields: Field[] }[] {
+function householdSections(r: HouseholdRecord): { heading: string; fields: Field[] }[] {
   const spouses = [r.spouse_1_name, r.spouse_2_name, r.spouse_3_name, r.spouse_4_name]
     .filter(Boolean)
     .map((s) => titleCase(s!));

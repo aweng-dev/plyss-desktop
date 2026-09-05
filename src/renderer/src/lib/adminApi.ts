@@ -14,6 +14,10 @@
 
 import { apiFetch } from './auth';
 
+/** The API's own vocabulary. The household survey is `family` here — the
+ *  backend stores it that way and serves it at /api/surveys/family/:id — so
+ *  this literal stays put even though everything a user reads now says
+ *  "household". */
 export type SurveyType = 'individual' | 'family';
 
 /** A row from the `individuals` table. */
@@ -46,7 +50,7 @@ export interface IndividualRecord {
 }
 
 /** A row from the `families` table. */
-export interface FamilyRecord {
+export interface HouseholdRecord {
   id: number;
   plyss_id: string | null;
   household_head_name: string;
@@ -73,13 +77,14 @@ export interface FamilyRecord {
   updated_at: string;
 }
 
-/** A list row carries a discriminating `type` so individual + family can mix. */
+/** A list row carries a discriminating `type` so individual + household can mix. */
 export type AnyRecord =
   | (IndividualRecord & { type: 'individual' })
-  | (FamilyRecord & { type: 'family' });
+  | (HouseholdRecord & { type: 'family' });
 
 export interface SurveyStats {
   individualSurveys: number;
+  /** The API's key, not ours — this is the household count. */
   familySurveys: number;
   totalSurveys: number;
 }
@@ -123,8 +128,8 @@ export async function fetchStats(): Promise<SurveyStats> {
 export async function fetchRecord<T extends SurveyType>(
   type: T,
   id: number | string,
-): Promise<(T extends 'individual' ? IndividualRecord : FamilyRecord)> {
-  const data = await request<{ survey: IndividualRecord | FamilyRecord }>(`/api/surveys/${type}/${id}`);
+): Promise<(T extends 'individual' ? IndividualRecord : HouseholdRecord)> {
+  const data = await request<{ survey: IndividualRecord | HouseholdRecord }>(`/api/surveys/${type}/${id}`);
   return { ...(data.survey as object), survey_type: type } as never;
 }
 
@@ -144,7 +149,7 @@ export async function fetchAllRecords(type: SurveyType): Promise<AnyRecord[]> {
   let offset = 0;
   const out: AnyRecord[] = [];
   for (;;) {
-    const data = await request<ListResponse<IndividualRecord | FamilyRecord>>(
+    const data = await request<ListResponse<IndividualRecord | HouseholdRecord>>(
       `/api/surveys?type=${type}&limit=${pageSize}&offset=${offset}`,
     );
     for (const row of data.surveys) out.push({ ...(row as object), type } as AnyRecord);
@@ -197,7 +202,7 @@ export async function updateRecord(
   id: number | string,
   patch: Record<string, string>,
 ): Promise<AnyRecord> {
-  const data = await mutate<{ survey: IndividualRecord | FamilyRecord }>(`/api/surveys/${type}/${id}`, 'PUT', patch);
+  const data = await mutate<{ survey: IndividualRecord | HouseholdRecord }>(`/api/surveys/${type}/${id}`, 'PUT', patch);
   return { ...(data.survey as object), type } as AnyRecord;
 }
 

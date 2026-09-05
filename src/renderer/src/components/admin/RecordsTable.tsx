@@ -1,6 +1,6 @@
 import React from 'react';
 import { CreditCard as IdCardIcon, ChevronRight, ArrowUp, ArrowDown, Check, Minus } from 'lucide-react';
-import type { AnyRecord, IndividualRecord, FamilyRecord } from '../../lib/adminApi';
+import type { AnyRecord, IndividualRecord, HouseholdRecord } from '../../lib/adminApi';
 import type { SortKey, SortState } from '../../pages/admin/RecordsPage';
 import { displayName, photoUrl, initials, titleCase, formatDateTime } from '../../lib/recordHelpers';
 
@@ -53,7 +53,7 @@ const Avatar: React.FC<{ record: AnyRecord; size?: number }> = ({ record, size =
 const subtitle = (r: AnyRecord): string =>
   r.type === 'individual'
     ? titleCase((r as IndividualRecord).occupation) || 'Individual'
-    : `${(r as FamilyRecord).household_size || '—'} household`;
+    : `${(r as HouseholdRecord).household_size || '—'} household`;
 
 const RecordsTable: React.FC<Props> = ({ records, onSelect, onGenerate, sort, onSort, selectedIds, onToggle, onToggleAllVisible }) => {
   const selectable = Boolean(selectedIds && onToggle);

@@ -2,7 +2,7 @@ import React from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import Logo from '../Logo';
 import HeritageMotif from '../HeritageMotif';
-import type { AnyRecord, IndividualRecord, FamilyRecord } from '../../lib/adminApi';
+import type { AnyRecord, IndividualRecord, HouseholdRecord } from '../../lib/adminApi';
 import { displayName, photoUrl, initials, titleCase, formatDate, formatDateTime, verifyUrl } from '../../lib/recordHelpers';
 
 // ID-1 proportions (85.6 × 54 mm → 1.585:1), rendered at a crisp on-screen size.
@@ -86,7 +86,7 @@ function frontFields(record: AnyRecord): { label: string; value: string }[] {
       { label: 'Gender', value: titleCase(r.gender) },
     ];
   }
-  const r = record as FamilyRecord;
+  const r = record as HouseholdRecord;
   return [
     { label: 'LGA of residence', value: titleCase(r.lga_of_residence) },
     { label: 'Household size', value: r.household_size || '—' },
@@ -103,7 +103,7 @@ function backFields(record: AnyRecord): { label: string; value: string }[] {
       { label: 'State of residence', value: titleCase(r.state_of_residence) },
     ];
   }
-  const r = record as FamilyRecord;
+  const r = record as HouseholdRecord;
   return [
     { label: 'Head of household', value: titleCase(r.household_head_name) },
     { label: 'Household size', value: r.household_size || '—' },
