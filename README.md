@@ -14,7 +14,7 @@ npm run build      # compiles main + preload + renderer into out/
 npm run dist:mac   # build a signed-installable .dmg/.zip (also dist:win / dist:linux)
 ```
 
-The app talks to the production API at `https://api.plyss.ng` out of the box —
+The app talks to the production API at `https://plyss-backend.theyorubacommunityjos.workers.dev` out of the box —
 no `.env` is required.
 
 ---
@@ -81,7 +81,7 @@ Chromium's CORS enforcement.
 Instead, every call to the API base is routed through the **main process**:
 
 1. `src/renderer/src/desktop/api.ts` monkey-patches `window.fetch`. Only requests
-   to `API_BASE` (`https://api.plyss.ng`) are intercepted; fonts, Cloudinary
+   to `API_BASE` (`https://plyss-backend.theyorubacommunityjos.workers.dev`) are intercepted; fonts, Cloudinary
    images, and QR rendering use the normal path.
 2. Intercepted calls go over the `plyss:apiRequest` IPC channel to the main
    process, which performs the request with Electron's `net.fetch`. **There is no
@@ -97,7 +97,7 @@ work", and the bearer token continues to flow through the `Authorization` header
 - `contextIsolation: true`, `sandbox: true`, `nodeIntegration: false`.
 - The renderer's only privileged surface is the small, typed `window.plyss`
   bridge (`apiRequest`, `onMenu`, `platform`).
-- The API proxy only allows HTTPS to `api.plyss.ng`.
+- The API proxy only allows HTTPS to `plyss-backend.theyorubacommunityjos.workers.dev`.
 - A Content-Security-Policy is applied in packaged builds.
 - All external links (`http(s)`, `mailto:`) open in the user's real browser; the
   app window itself can't be navigated away from the shell.
@@ -127,7 +127,7 @@ desktop login works today.
 > desktop-aware exception (e.g. a separate desktop login path or a signed client
 > assertion in place of the captcha). Re-run the probe before enabling Turnstile:
 > ```bash
-> curl -s -o /dev/null -w "%{http_code}\n" -X POST https://api.plyss.ng/api/auth/login \
+> curl -s -o /dev/null -w "%{http_code}\n" -X POST https://plyss-backend.theyorubacommunityjos.workers.dev/api/auth/login \
 >   -H "Content-Type: application/json" \
 >   --data '{"email":"probe@example.com","password":"x"}'   # 401 = ok, 403 = Turnstile on
 > ```

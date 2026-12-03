@@ -29,7 +29,7 @@ const STORAGE_KEY = 'plyss.admin.session';
 // ╔═══════════════════════ ADAPT TO YOUR API ═══════════════════════╗
 // 1) Base URL of your API. Hardcoded to the production API. For local/staging,
 //    edit this literal (e.g. 'http://localhost:8787').
-export const API_BASE = 'https://api.plyss.ng';
+export const API_BASE = 'https://plyss-backend.theyorubacommunityjos.workers.dev';
 // 2) Path of the login endpoint, appended to API_BASE.
 const LOGIN_PATH = '/api/auth/login';
 // 3) Build the request body your API expects from the email + password.

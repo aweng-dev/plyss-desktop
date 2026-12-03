@@ -1,7 +1,7 @@
 {
   "name": "plyss-desktop",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "PLYSS Admin — native desktop console for the Plateau Yoruba Statistical Survey",
   "author": "PLYSS",
   "repository": {
